@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>متجر وافي حمزي</title>
+<style>
+body{
+    font-family: Arial;
+    background:#f2f2f2;
+    direction: rtl;
+    text-align:center;
+}
+h1{
+    background:#222;
+    color:white;
+    padding:15px;
+}
+.products{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+.card{
+    background:white;
+    width:200px;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 0 10px #ccc;
+}
+.card img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+}
+button{
+    background:#28a745;
+    color:white;
+    border:none;
+    padding:10px;
+    border-radius:5px;
+    cursor:pointer;
+}
+#cart{
+    margin-top:30px;
+    background:white;
+    padding:20px;
+    width:60%;
+    margin-right:auto;
+    margin-left:auto;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🛒 متجر وافي حمزي</h1>
+
+<div class="products">
+
+<div class="card">
+<img src="https://via.placeholder.com/200x150">
+<h3>عطر فاخر</h3>
+<p>السعر: 120 ريال</p>
+<button onclick="addToCart('عطر فاخر',120)">إضافة للسلة</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/200x150">
+<h3>ساعة أنيقة</h3>
+<p>السعر: 250 ريال</p>
+<button onclick="addToCart('ساعة أنيقة',250)">إضافة للسلة</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/200x150">
+<h3>نظارة شمسية</h3>
+<p>السعر: 80 ريال</p>
+<button onclick="addToCart('نظارة شمسية',80)">إضافة للسلة</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/200x150">
+<h3>حذاء رياضي</h3>
+<p>السعر: 300 ريال</p>
+<button onclick="addToCart('حذاء رياضي',300)">إضافة للسلة</button>
+</div>
+
+</div>
+
+<div id="cart">
+<h2>🧺 سلة المشتريات</h2>
+<ul id="cart-items"></ul>
+<h3 id="total">الإجمالي: 0 ريال</h3>
+</div>
+
+<script>
+let total = 0;
+function addToCart(name, price){
+    const li = document.createElement("li");
+    li.textContent = name + " - " + price + " ريال";
+    document.getElementById("cart-items").appendChild(li);
+    total += price;
+    document.getElementById("total").textContent = "الإجمالي: " + total + " ريال";
+}
+</script>
+
+</body>
+</html>
